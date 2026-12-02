@@ -184,6 +184,14 @@
         }
 
         /* Server Status Pill */
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
         .status-pill {
             display: inline-flex;
             align-items: center;
@@ -194,6 +202,24 @@
             padding: 8px 16px;
             border-radius: 30px;
             border: 1px solid var(--border-color);
+        }
+
+        .refresh-btn {
+            background: rgba(255,255,255,0.04);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .refresh-btn:hover {
+            color: var(--text-main);
+            border-color: #444444;
         }
 
         .status-dot {
@@ -342,7 +368,6 @@
     <div class="container">
         <header>
             <a href="#" class="brand">
-                <!-- Мини-логотип VL -->
                 <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#F3F3F3"/>
                     <path d="M53 20H61V33L53 49V20Z" fill="#F3F3F3"/>
@@ -360,7 +385,6 @@
         <main>
             <section class="hero">
                 <div class="logo-wrapper">
-                    <!-- Векторная версия вашего логотипа VL -->
                     <svg width="68" height="68" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#F3F3F3"/>
                         <path d="M53 20H61V33L53 49V20Z" fill="#F3F3F3"/>
@@ -383,9 +407,12 @@
                     </button>
                 </div>
 
-                <div class="status-pill">
-                    <span class="status-dot" id="status-dot"></span>
-                    <span id="status-text">Проверка статуса сервера...</span>
+                <div class="status-row">
+                    <div class="status-pill">
+                        <span class="status-dot" id="status-dot"></span>
+                        <span id="status-text">Проверка статуса сервера...</span>
+                    </div>
+                    <button class="refresh-btn" onclick="checkServerStatus(true)">Обновить</button>
                 </div>
             </section>
 
@@ -442,27 +469,45 @@
     <script>
         const serverAddress = "VALGALA.aternos.me:49069";
 
-        // Функция копирования IP
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
         function copyIP() {
             navigator.clipboard.writeText(serverAddress).then(() => {
-                const toast = document.getElementById("toast");
-                toast.classList.add("show");
-                setTimeout(() => {
-                    toast.classList.remove("show");
-                }, 2500);
+                showToast("IP-адрес скопирован в буфер обмена!");
             });
         }
 
-        // Проверка онлайн-статуса сервера через mcsrvstat API
-        async function checkServerStatus() {
+        function isAternosOfflineLobby(data) {
+            const motdText = (data.motd && Array.isArray(data.motd.clean) ? data.motd.clean.join(" ") : "").toLowerCase();
+            const versionText = String(data.version || "").toLowerCase();
+            return (
+                motdText.includes("this server is offline") ||
+                motdText.includes("server is offline") ||
+                motdText.includes("exaroton") ||
+                versionText.includes("offline")
+            );
+        }
+
+        async function checkServerStatus(manual = false) {
             const dot = document.getElementById("status-dot");
             const text = document.getElementById("status-text");
 
+            dot.className = "status-dot";
+            text.textContent = "Проверка статуса сервера...";
+
             try {
-                const response = await fetch(`https://api.mcsrvstat.us/3/${serverAddress}`);
+                const cacheBuster = manual ? `?t=${Date.now()}` : "";
+                const response = await fetch(`https://api.mcsrvstat.us/3/${serverAddress}${cacheBuster}`);
                 const data = await response.json();
 
-                if (data.online) {
+                if (data.online && !isAternosOfflineLobby(data)) {
                     dot.className = "status-dot online";
                     const onlinePlayers = data.players ? data.players.online : 0;
                     const maxPlayers = data.players ? data.players.max : 20;
@@ -470,6 +515,10 @@
                 } else {
                     dot.className = "status-dot offline";
                     text.textContent = "Сервер сейчас спит (Aternos выключен)";
+                }
+
+                if (manual) {
+                    showToast("Статус обновлён");
                 }
             } catch (error) {
                 dot.className = "status-dot offline";

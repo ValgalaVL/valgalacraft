@@ -18,6 +18,7 @@
             --silver: #cbd5e1;
             --online: #22c55e;
             --offline: #ef4444;
+            --unknown: #eab308;
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -311,6 +312,11 @@
             box-shadow: 0 0 10px var(--offline);
         }
 
+        .dot.unknown {
+            background: var(--unknown);
+            box-shadow: 0 0 10px var(--unknown);
+        }
+
         @keyframes pulseDot {
             0%, 100% {
                 transform: scale(1);
@@ -485,7 +491,6 @@
         const serverIP = "VALGALA.aternos.me:49069";
         const heroMain = document.getElementById("hero-main");
 
-        // Плавный переход при клике по вкладкам
         document.querySelectorAll("a[href]").forEach((link) => {
             const href = link.getAttribute("href");
             const isExternal = link.getAttribute("target") === "_blank" || /^https?:\/\//i.test(href);
@@ -523,6 +528,17 @@
             );
         }
 
+        function hasSocketOrPingError(data) {
+            const errs = Array.isArray(data.errors) ? data.errors : [];
+            return errs.some((e) => {
+                const msg = String((e && e.message) || "").toLowerCase();
+                return (
+                    msg.includes("unknown problem with returned server data") ||
+                    msg.includes("failed to read from socket")
+                );
+            });
+        }
+
         async function checkStatus(manual = false) {
             const dot = document.getElementById("dot");
             const text = document.getElementById("status-text");
@@ -539,6 +555,9 @@
                     const cur = data.players ? data.players.online : 0;
                     const max = data.players ? data.players.max : 20;
                     text.textContent = `Онлайн • ${cur} / ${max}`;
+                } else if (!data.online && hasSocketOrPingError(data)) {
+                    dot.className = "dot unknown";
+                    text.textContent = "Мониторинг Aternos не прочитал ответ (сервер может быть запущен)";
                 } else {
                     dot.className = "dot offline";
                     text.textContent = "Сервер щас выключен, заходите позже. (Сорян пацы, мы не можем держать сервер 24/7)";

@@ -18,13 +18,17 @@
             --silver: #cbd5e1;
             --online: #22c55e;
             --offline: #ef4444;
-            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            background-color: var(--bg);
         }
 
         body {
@@ -37,20 +41,6 @@
             background-image:
                 radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.13) 0%, transparent 62%),
                 linear-gradient(to bottom, rgba(9, 10, 12, 0.35), rgba(9, 10, 12, 0.96));
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.38s var(--ease-smooth), transform 0.38s var(--ease-smooth);
-        }
-
-        body.page-ready {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        body.page-leaving {
-            opacity: 0;
-            transform: translateY(-6px);
-            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
         .container {
@@ -62,7 +52,7 @@
 
         header {
             border-bottom: 1px solid var(--line);
-            background: rgba(9, 10, 12, 0.85);
+            background: rgba(9, 10, 12, 0.88);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
@@ -87,11 +77,12 @@
             font-weight: 800;
             letter-spacing: 3.5px;
             font-size: 1.15rem;
-            transition: transform 0.25s var(--ease-smooth), opacity 0.2s;
+            transition: transform 0.25s var(--ease), color 0.2s ease;
         }
 
         .brand:hover {
-            transform: translateX(2px);
+            transform: translateX(3px);
+            color: #ffffff;
         }
 
         .menu {
@@ -106,9 +97,9 @@
             color: var(--muted);
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 6px 0;
+            padding: 8px 0;
             position: relative;
-            transition: color 0.25s ease;
+            transition: color 0.25s var(--ease), transform 0.25s var(--ease);
         }
 
         .menu a::after {
@@ -117,11 +108,12 @@
             left: 0;
             bottom: 0;
             width: 100%;
-            height: 1.5px;
+            height: 2px;
             background: var(--silver);
+            border-radius: 2px;
             transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s var(--ease-smooth);
+            transform-origin: center;
+            transition: transform 0.3s var(--ease);
         }
 
         .menu a:hover,
@@ -134,7 +126,11 @@
             transform: scaleX(1);
         }
 
-        .hero {
+        .menu a:active {
+            transform: scale(0.96);
+        }
+
+        main.hero {
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -142,25 +138,20 @@
             justify-content: center;
             text-align: center;
             padding: 72px 0 64px;
+            animation: heroEnter 0.55s var(--ease) both;
+            transition: opacity 0.22s ease, transform 0.22s ease;
         }
 
-        /* Staggered entrance */
-        .anim-item {
+        main.hero.switching {
             opacity: 0;
-            transform: translateY(18px);
-            animation: fadeUp 0.7s var(--ease-smooth) forwards;
+            transform: translateY(10px);
         }
 
-        .anim-1 { animation-delay: 0.06s; }
-        .anim-2 { animation-delay: 0.14s; }
-        .anim-3 { animation-delay: 0.22s; }
-        .anim-4 { animation-delay: 0.30s; }
-        .anim-5 { animation-delay: 0.36s; }
-        .anim-6 { animation-delay: 0.44s; }
-        .anim-7 { animation-delay: 0.52s; }
-        .anim-8 { animation-delay: 0.60s; }
-
-        @keyframes fadeUp {
+        @keyframes heroEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -178,22 +169,22 @@
             justify-content: center;
             margin-bottom: 26px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            animation: sigilFloat 5s ease-in-out infinite;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--ease-smooth);
+            animation: sigilGlow 4.5s ease-in-out infinite;
+            transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
         }
 
         .sigil:hover {
+            transform: translateY(-4px) scale(1.03);
             border-color: var(--silver);
-            box-shadow: 0 24px 65px rgba(148, 163, 184, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            transform: scale(1.03);
+            box-shadow: 0 28px 65px rgba(148, 163, 184, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
-        @keyframes sigilFloat {
+        @keyframes sigilGlow {
             0%, 100% {
                 box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 rgba(203, 213, 225, 0);
             }
             50% {
-                box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8), 0 0 28px rgba(148, 163, 184, 0.09);
+                box-shadow: 0 26px 64px rgba(0, 0, 0, 0.8), 0 0 26px rgba(148, 163, 184, 0.1);
             }
         }
 
@@ -228,7 +219,6 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--line-bright), transparent);
             margin-bottom: 30px;
-            transition: width 0.5s var(--ease-smooth);
         }
 
         .ip-box {
@@ -243,12 +233,12 @@
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
             flex-wrap: wrap;
             justify-content: center;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: border-color 0.25s ease, transform 0.25s var(--ease);
         }
 
         .ip-box:hover {
             border-color: var(--silver);
-            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65);
+            transform: translateY(-2px);
         }
 
         .ip-addr {
@@ -269,7 +259,7 @@
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s var(--ease-smooth);
+            transition: background 0.2s ease, transform 0.2s var(--ease);
         }
 
         .copy-btn:hover {
@@ -278,7 +268,7 @@
         }
 
         .copy-btn:active {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         .status-wrap {
@@ -300,7 +290,6 @@
             border: 1px solid var(--line);
             font-size: 0.88rem;
             color: var(--muted);
-            transition: border-color 0.25s ease;
         }
 
         .dot {
@@ -309,13 +298,12 @@
             border-radius: 50%;
             background: var(--muted);
             flex-shrink: 0;
-            transition: background 0.25s ease, box-shadow 0.25s ease;
         }
 
         .dot.online {
             background: var(--online);
             box-shadow: 0 0 10px var(--online);
-            animation: pulseOnline 2s infinite;
+            animation: pulseDot 2s ease-in-out infinite;
         }
 
         .dot.offline {
@@ -323,14 +311,14 @@
             box-shadow: 0 0 10px var(--offline);
         }
 
-        @keyframes pulseOnline {
+        @keyframes pulseDot {
             0%, 100% {
-                box-shadow: 0 0 6px var(--online);
                 transform: scale(1);
+                box-shadow: 0 0 6px var(--online);
             }
             50% {
+                transform: scale(1.2);
                 box-shadow: 0 0 14px var(--online);
-                transform: scale(1.15);
             }
         }
 
@@ -344,7 +332,7 @@
             font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
-            transition: color 0.2s, border-color 0.2s, transform 0.25s var(--ease-smooth);
+            transition: color 0.2s, border-color 0.2s, transform 0.25s var(--ease);
         }
 
         .refresh-btn:hover {
@@ -353,7 +341,7 @@
         }
 
         .refresh-btn:active {
-            transform: rotate(-18deg) scale(0.96);
+            transform: rotate(-15deg) scale(0.95);
         }
 
         .links-row {
@@ -372,17 +360,17 @@
             border-radius: 10px;
             font-size: 0.9rem;
             font-weight: 600;
-            transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-smooth);
+            transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
         }
 
         .ghost-btn:hover {
             border-color: var(--line-bright);
             background: #171a20;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
         .ghost-btn:active {
-            transform: translateY(0) scale(0.98);
+            transform: translateY(0) scale(0.97);
         }
 
         footer {
@@ -406,28 +394,13 @@
             font-weight: 700;
             font-size: 0.88rem;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-            transition: transform 0.35s var(--ease-smooth), opacity 0.25s ease;
+            transition: transform 0.35s var(--ease), opacity 0.25s ease;
             z-index: 100;
         }
 
         .toast.show {
             transform: translateX(-50%) translateY(0);
             opacity: 1;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-            body {
-                opacity: 1;
-                transform: none;
-            }
-            .anim-item {
-                opacity: 1;
-                transform: none;
-            }
         }
 
         @media (max-width: 640px) {
@@ -465,9 +438,9 @@
         </div>
     </header>
 
-    <main class="hero">
+    <main class="hero" id="hero-main">
         <div class="container" style="display:flex; flex-direction:column; align-items:center;">
-            <div class="sigil anim-item anim-1">
+            <div class="sigil">
                 <svg width="66" height="66" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#EEF1F6"/>
                     <path d="M53 20H61V33L53 49V20Z" fill="#EEF1F6"/>
@@ -475,18 +448,18 @@
                 </svg>
             </div>
 
-            <div class="realm-tag anim-item anim-2">Java Edition • 1.21.11</div>
-            <h1 class="anim-item anim-3">VALGALA</h1>
-            <p class="lore anim-item anim-4">Обычный сервер друзей на полной ваниле доступен теперь для всех. Создавай фракции, альянсы меежду ними, развивайся и строй!</p>
+            <div class="realm-tag">Java Edition • 1.21.11</div>
+            <h1>VALGALA</h1>
+            <p class="lore">Обычный сервер друзей на полной ваниле доступен теперь для всех. Создавай фракции, альянсы меежду ними, развивайся и строй!</p>
 
-            <div class="divider anim-item anim-5"></div>
+            <div class="divider"></div>
 
-            <div class="ip-box anim-item anim-6">
+            <div class="ip-box">
                 <span class="ip-addr">VALGALA.aternos.me:49069</span>
                 <button class="copy-btn" onclick="copyIP()">Копировать IP</button>
             </div>
 
-            <div class="status-wrap anim-item anim-7">
+            <div class="status-wrap">
                 <div class="status-box">
                     <span class="dot" id="dot"></span>
                     <span id="status-text">Ща ща ща ща...</span>
@@ -494,7 +467,7 @@
                 <button class="refresh-btn" onclick="checkStatus(true)">Обновить</button>
             </div>
 
-            <div class="links-row anim-item anim-8">
+            <div class="links-row">
                 <a href="gallery.html" class="ghost-btn">Архив скриншотов</a>
                 <a href="rules.html" class="ghost-btn">Правила</a>
                 <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="ghost-btn">Discord</a>
@@ -510,12 +483,9 @@
 
     <script>
         const serverIP = "VALGALA.aternos.me:49069";
+        const heroMain = document.getElementById("hero-main");
 
-        requestAnimationFrame(() => {
-            document.body.classList.add("page-ready");
-        });
-
-        // Плавный переход между внутренними страницами сайта
+        // Плавный переход при клике по вкладкам
         document.querySelectorAll("a[href]").forEach((link) => {
             const href = link.getAttribute("href");
             const isExternal = link.getAttribute("target") === "_blank" || /^https?:\/\//i.test(href);
@@ -524,10 +494,10 @@
             link.addEventListener("click", (e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                document.body.classList.add("page-leaving");
+                if (heroMain) heroMain.classList.add("switching");
                 setTimeout(() => {
                     window.location.href = href;
-                }, 180);
+                }, 170);
             });
         });
 

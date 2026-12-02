@@ -1,1 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила — VALGALA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090a0c;
+            --surface: #111317;
+            --line: #232730;
+            --line-bright: #3b4252;
+            --text: #eef1f6;
+            --muted: #8b93a5;
+            --silver: #cbd5e1;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.1) 0%, transparent 60%);
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(9, 10, 12, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav {
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            font-size: 1.15rem;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 6px 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            color: var(--text);
+            border-bottom-color: var(--silver);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 0;
+            text-align: center;
+        }
+
+        .wip-box {
+            background: var(--surface);
+            border: 1px solid var(--line-bright);
+            border-radius: 16px;
+            padding: 44px 32px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            margin-bottom: 26px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--text);
+            color: var(--bg);
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--silver);
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 24px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.84rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="brand">
+                <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#EEF1F6"/>
+                    <path d="M53 20H61V33L53 49V20Z" fill="#EEF1F6"/>
+                    <path d="M64 47L72 31V72H88V84H64V47Z" fill="#EEF1F6"/>
+                </svg>
+                VALGALA
+            </a>
+            <nav class="menu">
+                <a href="index.html">Главная</a>
+                <a href="gallery.html">Галерея</a>
+                <a href="rules.html" class="active">Правила</a>
+                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer">Discord</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="display:flex; justify-content:center;">
+            <div class="wip-box">
+                <div class="code">Статус раздела</div>
+                <h1>В разработке</h1>
+                <p>Актуальный свод правил переносится сюда с сервера. Пока все подробности — в Discord.</p>
+                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="btn">Перейти в Discord</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">VALGALA • Minecraft 1.21.11</div>
+    </footer>
+</body>
+</html>

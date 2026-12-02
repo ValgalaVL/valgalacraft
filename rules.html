@@ -16,13 +16,17 @@
             --text: #eef1f6;
             --muted: #8b93a5;
             --silver: #cbd5e1;
-            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            background-color: var(--bg);
         }
 
         body {
@@ -34,20 +38,6 @@
             flex-direction: column;
             background-image:
                 radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.12) 0%, transparent 62%);
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.38s var(--ease-smooth), transform 0.38s var(--ease-smooth);
-        }
-
-        body.page-ready {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        body.page-leaving {
-            opacity: 0;
-            transform: translateY(-6px);
-            transition: opacity 0.18s ease, transform 0.18s ease;
         }
 
         .container {
@@ -84,11 +74,12 @@
             font-weight: 800;
             letter-spacing: 3.5px;
             font-size: 1.15rem;
-            transition: transform 0.25s var(--ease-smooth);
+            transition: transform 0.25s var(--ease), color 0.2s ease;
         }
 
         .brand:hover {
-            transform: translateX(2px);
+            transform: translateX(3px);
+            color: #ffffff;
         }
 
         .menu {
@@ -103,9 +94,9 @@
             color: var(--muted);
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 6px 0;
+            padding: 8px 0;
             position: relative;
-            transition: color 0.25s ease;
+            transition: color 0.25s var(--ease), transform 0.25s var(--ease);
         }
 
         .menu a::after {
@@ -114,11 +105,12 @@
             left: 0;
             bottom: 0;
             width: 100%;
-            height: 1.5px;
+            height: 2px;
             background: var(--silver);
+            border-radius: 2px;
             transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s var(--ease-smooth);
+            transform-origin: center;
+            transition: transform 0.3s var(--ease);
         }
 
         .menu a:hover,
@@ -131,6 +123,10 @@
             transform: scaleX(1);
         }
 
+        .menu a:active {
+            transform: scale(0.96);
+        }
+
         main {
             flex: 1;
             display: flex;
@@ -138,6 +134,24 @@
             justify-content: center;
             padding: 64px 0;
             text-align: center;
+            animation: pageEnter 0.5s var(--ease) both;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        main.switching {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .wip-box {
@@ -148,22 +162,13 @@
             max-width: 520px;
             width: 100%;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-            opacity: 0;
-            transform: translateY(18px);
-            animation: fadeUp 0.65s var(--ease-smooth) 0.08s forwards;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: border-color 0.25s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
         }
 
         .wip-box:hover {
             border-color: var(--silver);
+            transform: translateY(-3px);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-        }
-
-        @keyframes fadeUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .code {
@@ -198,7 +203,7 @@
             border-radius: 10px;
             font-weight: 700;
             font-size: 0.9rem;
-            transition: background 0.2s ease, transform 0.2s var(--ease-smooth);
+            transition: background 0.2s ease, transform 0.2s var(--ease);
         }
 
         .btn:hover {
@@ -207,7 +212,7 @@
         }
 
         .btn:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
 
         footer {
@@ -216,17 +221,6 @@
             text-align: center;
             color: var(--muted);
             font-size: 0.84rem;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-            body, .wip-box {
-                opacity: 1;
-                transform: none;
-            }
         }
     </style>
 </head>
@@ -250,12 +244,12 @@
         </div>
     </header>
 
-    <main>
+    <main id="rules-main">
         <div class="container" style="display:flex; justify-content:center;">
             <div class="wip-box">
                 <div class="code">Статус раздела</div>
                 <h1>В разработке</h1>
-                <p>Актуальный свод правил переносится сюда с сервера. Пока все подробности — в Discord.</p>
+                <p>Бля я ещё не доделал, потом сделаю. Сорян</p>
                 <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="btn">Перейти в Discord</a>
             </div>
         </div>
@@ -266,9 +260,7 @@
     </footer>
 
     <script>
-        requestAnimationFrame(() => {
-            document.body.classList.add("page-ready");
-        });
+        const rulesMain = document.getElementById("rules-main");
 
         document.querySelectorAll("a[href]").forEach((link) => {
             const href = link.getAttribute("href");
@@ -278,10 +270,10 @@
             link.addEventListener("click", (e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                document.body.classList.add("page-leaving");
+                if (rulesMain) rulesMain.classList.add("switching");
                 setTimeout(() => {
                     window.location.href = href;
-                }, 180);
+                }, 170);
             });
         });
     </script>

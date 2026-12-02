@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея — VALGALA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090a0c;
+            --surface: #111317;
+            --line: #232730;
+            --line-bright: #3b4252;
+            --text: #eef1f6;
+            --muted: #8b93a5;
+            --silver: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.1) 0%, transparent 60%);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(9, 10, 12, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav {
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            font-size: 1.15rem;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 6px 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            color: var(--text);
+            border-bottom-color: var(--silver);
+        }
+
+        main {
+            flex: 1;
+            padding: 56px 0 72px;
+        }
+
+        .page-head {
+            margin-bottom: 28px;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .archive-note {
+            background: var(--surface);
+            border: 1px solid var(--line-bright);
+            border-left: 3px solid var(--silver);
+            border-radius: 10px;
+            padding: 14px 18px;
+            color: var(--silver);
+            font-size: 0.95rem;
+            line-height: 1.55;
+            margin-bottom: 34px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .shot {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .shot:hover {
+            border-color: var(--line-bright);
+            transform: translateY(-3px);
+        }
+
+        .shot img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .shot-cap {
+            padding: 10px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 8, 0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 200;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 95vw;
+            max-height: 86vh;
+            border: 1px solid var(--line-bright);
+            border-radius: 10px;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 24px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.84rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="brand">
+                <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#EEF1F6"/>
+                    <path d="M53 20H61V33L53 49V20Z" fill="#EEF1F6"/>
+                    <path d="M64 47L72 31V72H88V84H64V47Z" fill="#EEF1F6"/>
+                </svg>
+                VALGALA
+            </a>
+            <nav class="menu">
+                <a href="index.html">Главная</a>
+                <a href="gallery.html" class="active">Галерея</a>
+                <a href="rules.html">Правила</a>
+                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer">Discord</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-head">
+                <div class="tag">Летопись мира</div>
+                <h1>Галерея</h1>
+            </div>
+
+            <div class="archive-note">
+                Это старые скриншоты из архива — за 4 дня сервер очень сильно поменялся.
+            </div>
+
+            <div class="grid">
+                <div class="shot" onclick="openImg('image_3356ca.png')">
+                    <img src="image_3356ca.png" alt="Скриншот 1">
+                    <div class="shot-cap"><span>АРХИВ #01</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+                <div class="shot" onclick="openImg('image_3356e5.png')">
+                    <img src="image_3356e5.png" alt="Скриншот 2">
+                    <div class="shot-cap"><span>АРХИВ #02</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+                <div class="shot" onclick="openImg('image_335701.png')">
+                    <img src="image_335701.png" alt="Скриншот 3">
+                    <div class="shot-cap"><span>АРХИВ #03</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+                <div class="shot" onclick="openImg('image_335722.png')">
+                    <img src="image_335722.png" alt="Скриншот 4">
+                    <div class="shot-cap"><span>АРХИВ #04</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+                <div class="shot" onclick="openImg('image_33573d.png')">
+                    <img src="image_33573d.png" alt="Скриншот 5">
+                    <div class="shot-cap"><span>АРХИВ #05</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+                <div class="shot" onclick="openImg('image_33575e.png')">
+                    <img src="image_33575e.png" alt="Скриншот 6">
+                    <div class="shot-cap"><span>АРХИВ #06</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+                <div class="shot" onclick="openImg('image_335a09.png')">
+                    <img src="image_335a09.png" alt="Скриншот 7">
+                    <div class="shot-cap"><span>АРХИВ #07</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+                <div class="shot" onclick="openImg('image_335a25.png')">
+                    <img src="image_335a25.png" alt="Скриншот 8">
+                    <div class="shot-cap"><span>АРХИВ #08</span><span>4 ДНЯ НАЗАД</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox" onclick="closeImg()">
+        <img id="lightbox-img" src="" alt="Просмотр скриншота">
+    </div>
+
+    <footer>
+        <div class="container">VALGALA • Minecraft 1.21.11</div>
+    </footer>
+
+    <script>
+        function openImg(src) {
+            document.getElementById("lightbox-img").src = src;
+            document.getElementById("lightbox").classList.add("open");
+        }
+        function closeImg() {
+            document.getElementById("lightbox").classList.remove("open");
+        }
+    </script>
+</body>
+</html>

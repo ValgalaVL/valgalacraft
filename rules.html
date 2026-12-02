@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Правила — VALGALA</title>
+    <title>Правила и наказания — VALGALA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -11,11 +11,13 @@
         :root {
             --bg: #090a0c;
             --surface: #111317;
+            --surface-2: #15181e;
             --line: #232730;
             --line-bright: #3b4252;
             --text: #eef1f6;
             --muted: #8b93a5;
             --silver: #cbd5e1;
+            --punish: #fca5a5;
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -41,7 +43,7 @@
         }
 
         .container {
-            max-width: 1080px;
+            max-width: 1120px;
             margin: 0 auto;
             padding: 0 24px;
             width: 100%;
@@ -129,11 +131,7 @@
 
         main {
             flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 64px 0;
-            text-align: center;
+            padding: 56px 0 76px;
             animation: pageEnter 0.5s var(--ease) both;
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
@@ -154,65 +152,123 @@
             }
         }
 
-        .wip-box {
-            background: var(--surface);
-            border: 1px solid var(--line-bright);
-            border-radius: 16px;
-            padding: 44px 32px;
-            max-width: 520px;
-            width: 100%;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-            transition: border-color 0.25s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
+        .head-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
         }
 
-        .wip-box:hover {
-            border-color: var(--silver);
-            transform: translateY(-3px);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-        }
-
-        .code {
+        .tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--silver);
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
         h1 {
             font-family: 'Cinzel', serif;
-            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            font-size: clamp(1.9rem, 5vw, 2.9rem);
             letter-spacing: 4px;
-            margin-bottom: 14px;
+            text-transform: uppercase;
         }
 
-        p {
-            color: var(--muted);
-            font-size: 0.96rem;
-            line-height: 1.65;
-            margin-bottom: 26px;
-        }
-
-        .btn {
+        .discord-btn {
             display: inline-block;
             text-decoration: none;
             background: var(--text);
             color: var(--bg);
-            padding: 11px 22px;
+            padding: 10px 18px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             transition: background 0.2s ease, transform 0.2s var(--ease);
         }
 
-        .btn:hover {
+        .discord-btn:hover {
             background: var(--silver);
             transform: translateY(-2px);
         }
 
-        .btn:active {
-            transform: scale(0.97);
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin: 36px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .rules-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 14px;
+        }
+
+        .rule-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color 0.25s ease, transform 0.25s var(--ease), background 0.25s ease;
+        }
+
+        .rule-card:hover {
+            border-color: var(--line-bright);
+            background: var(--surface-2);
+            transform: translateY(-2px);
+        }
+
+        .rule-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .rule-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--silver);
+            background: rgba(203, 213, 225, 0.08);
+            border: 1px solid var(--line-bright);
+            border-radius: 8px;
+            padding: 4px 8px;
+            flex-shrink: 0;
+        }
+
+        .rule-text {
+            font-size: 0.94rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        .punishment {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: var(--punish);
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.22);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+
+        .punishment strong {
+            font-weight: 700;
         }
 
         footer {
@@ -221,6 +277,15 @@
             text-align: center;
             color: var(--muted);
             font-size: 0.84rem;
+        }
+
+        @media (max-width: 640px) {
+            .menu {
+                gap: 16px;
+            }
+            .rules-list {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -245,12 +310,179 @@
     </header>
 
     <main id="rules-main">
-        <div class="container" style="display:flex; justify-content:center;">
-            <div class="wip-box">
-                <div class="code">Статус раздела</div>
-                <h1>В разработке</h1>
-                <p>Бля я ещё не доделал, потом сделаю. Сорян</p>
-                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="btn">Перейти в Discord</a>
+        <div class="container">
+            <div class="head-row">
+                <div>
+                    <div class="tag">Свод законов • 1.21.11</div>
+                    <h1>Правила и наказания</h1>
+                </div>
+                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="discord-btn">Обсудить в Discord</a>
+            </div>
+
+            <h2 class="section-title">Общие правила сервера</h2>
+            <div class="rules-list">
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#01</span>
+                        <p class="rule-text">Запрещён гриф и разрушение чужих построек.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> бан навсегда без апелляции.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#02</span>
+                        <p class="rule-text">Запрещено воровство из чужих сундуков.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> возврат вещей + штраф 32 алм.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#03</span>
+                        <p class="rule-text">Запрещены читы, дюп и любое стороннее ПО.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> перманентный бан по IP.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#04</span>
+                        <p class="rule-text">Запрещено занимать чужие территории.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> снос построек и выговор.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#05</span>
+                        <p class="rule-text">Запрещена реклама без согласия адм.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> мут навсегда или бан.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#06</span>
+                        <p class="rule-text">Запрещён RDM и убийство новичков на спавне.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> тюрьма на 2ч + выговор.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#07</span>
+                        <p class="rule-text">Запрещено выдавать себя за администрацию.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> бан на 7 дней без апелляции.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#08</span>
+                        <p class="rule-text">Запрещён флуд, спам и оскорбления в чате.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> предупреждение или мут 1 час.</div>
+                </article>
+            </div>
+
+            <h2 class="section-title">Фракции, экономика и наёмники</h2>
+            <div class="rules-list">
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#09</span>
+                        <p class="rule-text">Торговля без лицензии запрещена.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> конфискация + штраф 16 алм.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#10</span>
+                        <p class="rule-text">Участие в войнах фракций без гражданства.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> тюрьма на 3ч + штраф 32 алм.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#11</span>
+                        <p class="rule-text">Наёмникам запрещено предавать нанимателя.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> бан навсегда и чёрный список.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#12</span>
+                        <p class="rule-text">Запрещена продажа оружия и зелий без спец. лицензии.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> изъятие товара + штраф 40 алм.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#13</span>
+                        <p class="rule-text">Нарушение границ чужой фракции без пропуска.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> арест на 1 час или выкуп 16 алм.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#14</span>
+                        <p class="rule-text">Нападение на фракцию без объявления войны.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> штраф казне 128 алмазов.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#15</span>
+                        <p class="rule-text">Уклонение от уплаты налогов своей фракции.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> изъятие имущества и изгнание.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#16</span>
+                        <p class="rule-text">Запрещён шпионаж и слив казны своей фракции.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> бан на 5 дней + возврат казны.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#17</span>
+                        <p class="rule-text">Запрещён выход из игры во время боя или ареста.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> тюрьма на 4ч + потеря лута.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#18</span>
+                        <p class="rule-text">Запрещена порча дорог и портов общего пользования.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> исправительные работы 1 час.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#19</span>
+                        <p class="rule-text">Запрещён обман при сделках с лицензией.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> аннулирование лицензии + бан 3д.</div>
+                </article>
+
+                <article class="rule-card">
+                    <div class="rule-top">
+                        <span class="rule-num">#20</span>
+                        <p class="rule-text">Наёмник обязан иметь активный контракт в бою.</p>
+                    </div>
+                    <div class="punishment"><strong>Наказание:</strong> тюрьма на 2ч + штраф 24 алм.</div>
+                </article>
             </div>
         </div>
     </main>

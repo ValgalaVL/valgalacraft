@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VALGALA — Minecraft Сервер 1.21.11</title>
+    <title>VALGALA — Minecraft 1.21.11</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0e0e0e;
-            --card-bg: #161616;
-            --card-hover: #1c1c1c;
-            --border-color: #282828;
-            --text-main: #f3f3f3;
-            --text-muted: #929292;
-            --accent: #ffffff;
+            --bg: #090a0c;
+            --surface: #111317;
+            --line: #232730;
+            --line-bright: #3b4252;
+            --text: #eef1f6;
+            --muted: #8b93a5;
+            --silver: #cbd5e1;
             --online: #22c55e;
             --offline: #ef4444;
         }
@@ -24,45 +24,38 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            background-color: var(--bg);
+            color: var(--text);
             font-family: 'Inter', sans-serif;
-            line-height: 1.65;
-            overflow-x: hidden;
-            background-image:
-                radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.09) 0%, rgba(14, 14, 14, 0) 55%),
-                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.03) 0%, rgba(14, 14, 14, 0) 45%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.12) 0%, transparent 62%),
+                linear-gradient(to bottom, rgba(9, 10, 12, 0.35), rgba(9, 10, 12, 0.96));
         }
 
         .container {
             max-width: 1080px;
             margin: 0 auto;
-            padding: 0 22px;
+            padding: 0 24px;
             width: 100%;
         }
 
-        /* Header */
         header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            backdrop-filter: blur(12px);
-            background: rgba(14, 14, 14, 0.8);
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--line);
+            background: rgba(9, 10, 12, 0.85);
+            backdrop-filter: blur(10px);
         }
 
-        .header-inner {
+        .nav {
             height: 74px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             gap: 16px;
         }
 
@@ -70,774 +63,375 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            font-weight: 800;
-            font-size: 1.2rem;
-            letter-spacing: 2.5px;
             text-decoration: none;
-            color: var(--text-main);
+            color: var(--text);
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            font-size: 1.15rem;
         }
 
-        .nav-links {
+        .menu {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 26px;
             flex-wrap: wrap;
         }
 
-        .nav-links a {
-            color: var(--text-muted);
+        .menu a {
             text-decoration: none;
+            color: var(--muted);
             font-size: 0.9rem;
             font-weight: 600;
-            transition: color 0.2s;
+            padding: 6px 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
 
-        .nav-links a:hover {
-            color: var(--text-main);
+        .menu a:hover,
+        .menu a.active {
+            color: var(--text);
+            border-bottom-color: var(--silver);
         }
 
-        .nav-discord {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            color: var(--text-main) !important;
-            padding: 7px 14px;
-            border-radius: 9px;
-        }
-
-        .nav-discord:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        /* Hero Section */
         .hero {
-            text-align: center;
-            padding: 84px 0 64px;
+            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 72px 0 64px;
         }
 
-        .logo-wrapper {
-            width: 126px;
-            height: 126px;
-            background: linear-gradient(145deg, #1a1a1a, #121212);
-            border: 1px solid #303030;
-            border-radius: 30px;
+        .sigil {
+            width: 124px;
+            height: 124px;
+            background: linear-gradient(160deg, #161920 0%, #0d0f13 100%);
+            border: 1px solid var(--line-bright);
+            border-radius: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 28px;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            margin-bottom: 26px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        .logo-wrapper:hover {
-            transform: translateY(-6px);
-            border-color: #4a4a4a;
-        }
-
-        .badges {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 18px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 5px 13px;
-            border-radius: 20px;
-            font-size: 0.82rem;
+        .realm-tag {
             font-family: 'JetBrains Mono', monospace;
-            color: var(--text-main);
+            font-size: 0.8rem;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin-bottom: 12px;
         }
 
         h1 {
-            font-size: clamp(2.6rem, 6.5vw, 4.3rem);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.6rem, 7vw, 4.4rem);
             font-weight: 800;
-            letter-spacing: 7px;
-            margin-bottom: 14px;
+            letter-spacing: 9px;
             text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 1.08rem;
-            max-width: 580px;
-            margin-bottom: 34px;
+        .lore {
+            color: var(--muted);
+            max-width: 500px;
+            font-size: 1rem;
+            line-height: 1.65;
+            margin-bottom: 30px;
         }
 
-        /* IP Box */
-        .ip-container {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 12px 14px 12px 24px;
+        .divider {
+            width: 180px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--line-bright), transparent);
+            margin-bottom: 30px;
+        }
+
+        .ip-box {
+            background: var(--surface);
+            border: 1px solid var(--line-bright);
+            border-radius: 14px;
+            padding: 10px 12px 10px 22px;
             display: flex;
             align-items: center;
             gap: 18px;
-            margin-bottom: 22px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            margin-bottom: 20px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
             flex-wrap: wrap;
             justify-content: center;
         }
 
-        .ip-text {
+        .ip-addr {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.05rem;
             font-weight: 700;
-            color: var(--text-main);
+            font-size: 1rem;
+            color: var(--text);
             user-select: all;
         }
 
         .copy-btn {
-            background: var(--accent);
-            color: #111111;
+            background: var(--text);
+            color: var(--bg);
             border: none;
-            padding: 12px 22px;
-            border-radius: 11px;
+            padding: 11px 20px;
+            border-radius: 10px;
             font-family: 'Inter', sans-serif;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            transition: background 0.2s, transform 0.15s;
         }
 
         .copy-btn:hover {
-            background: #e2e2e2;
-            transform: translateY(-1px);
+            background: var(--silver);
         }
 
         .copy-btn:active {
             transform: scale(0.98);
         }
 
-        /* Server Status Row */
-        .status-row {
+        .status-wrap {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-bottom: 26px;
+            margin-bottom: 32px;
         }
 
-        .status-pill {
+        .status-box {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.03);
             padding: 8px 16px;
-            border-radius: 30px;
-            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            font-size: 0.88rem;
+            color: var(--muted);
         }
 
-        .refresh-btn {
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 8px 15px;
-            border-radius: 30px;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .refresh-btn:hover {
-            color: var(--text-main);
-            border-color: #484848;
-        }
-
-        .status-dot {
-            width: 10px;
-            height: 10px;
+        .dot {
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-            background-color: var(--text-muted);
-            box-shadow: 0 0 8px var(--text-muted);
+            background: var(--muted);
         }
 
-        .status-dot.online {
-            background-color: var(--online);
+        .dot.online {
+            background: var(--online);
             box-shadow: 0 0 10px var(--online);
         }
 
-        .status-dot.offline {
-            background-color: var(--offline);
+        .dot.offline {
+            background: var(--offline);
             box-shadow: 0 0 10px var(--offline);
         }
 
-        .hero-actions {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 20px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-main);
-            text-decoration: none;
+        .refresh-btn {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.84rem;
             font-weight: 600;
-            font-size: 0.92rem;
-            transition: all 0.2s;
-        }
-
-        .btn-secondary:hover {
-            background: var(--card-hover);
-            border-color: #454545;
-        }
-
-        /* Sections */
-        .section {
-            padding: 64px 0;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 36px;
-        }
-
-        .section-tag {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .section-title {
-            font-size: clamp(1.5rem, 3.5vw, 2rem);
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 26px;
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            border-color: #404040;
-            background: var(--card-hover);
-        }
-
-        .step-num {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-bottom: 14px;
-        }
-
-        .card h3 {
-            font-size: 1.15rem;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Rules Box */
-        .rules-list {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 12px 28px;
-            list-style: none;
-        }
-
-        .rules-list li {
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            color: #d4d4d4;
-        }
-
-        .rules-list li:last-child {
-            border-bottom: none;
-        }
-
-        .rule-num {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            color: var(--text-main);
-            background: #242424;
-            border: 1px solid #333333;
-            padding: 3px 9px;
-            border-radius: 7px;
-            font-size: 0.82rem;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        /* FAQ */
-        .faq-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .faq-item {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 20px 24px;
-        }
-
-        .faq-item summary {
             cursor: pointer;
-            font-weight: 700;
-            font-size: 1rem;
-            list-style: none;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .refresh-btn:hover {
+            color: var(--text);
+            border-color: var(--line-bright);
+        }
+
+        .links-row {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .faq-item summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq-item summary::after {
-            content: "+";
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.25rem;
-            color: var(--text-muted);
-        }
-
-        .faq-item[open] summary::after {
-            content: "−";
-        }
-
-        .faq-item p {
-            margin-top: 12px;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Team role tag */
-        .role-tag {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-family: 'JetBrains Mono', monospace;
-            color: #b5b5b5;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 3px 9px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
-
-        /* Footer */
-        footer {
-            margin-top: auto;
-            border-top: 1px solid var(--border-color);
-            padding: 32px 0;
-            background: #0b0b0b;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            gap: 14px;
             flex-wrap: wrap;
-            gap: 16px;
-            color: var(--text-muted);
-            font-size: 0.86rem;
+            justify-content: center;
         }
 
-        .footer-links {
-            display: flex;
-            gap: 18px;
-            align-items: center;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
+        .ghost-btn {
             text-decoration: none;
-            transition: color 0.2s;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: border-color 0.2s, background 0.2s;
         }
 
-        .footer-links a:hover {
-            color: var(--text-main);
+        .ghost-btn:hover {
+            border-color: var(--line-bright);
+            background: #171a20;
         }
 
-        /* Toast Notification */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 24px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.84rem;
+        }
+
         .toast {
             position: fixed;
-            bottom: 28px;
+            bottom: 26px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background: var(--accent);
-            color: #111111;
-            padding: 12px 24px;
-            border-radius: 11px;
+            background: var(--text);
+            color: var(--bg);
+            padding: 11px 22px;
+            border-radius: 10px;
             font-weight: 700;
-            font-size: 0.9rem;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 1000;
+            font-size: 0.88rem;
+            transition: transform 0.25s ease;
+            z-index: 100;
         }
 
         .toast.show {
             transform: translateX(-50%) translateY(0);
         }
 
-        @media (max-width: 720px) {
-            .nav-links {
-                gap: 12px;
-            }
-            .nav-links a:not(.nav-discord) {
-                display: none;
-            }
-            .ip-container {
+        @media (max-width: 640px) {
+            .ip-box {
                 flex-direction: column;
-                padding: 16px;
-                gap: 12px;
                 width: 100%;
+                padding: 14px;
             }
             .copy-btn {
                 width: 100%;
-                justify-content: center;
+            }
+            .menu {
+                gap: 16px;
             }
         }
     </style>
 </head>
 <body>
-
-    <header id="top">
-        <div class="container header-inner">
-            <a href="#top" class="brand">
-                <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#F3F3F3"/>
-                    <path d="M53 20H61V33L53 49V20Z" fill="#F3F3F3"/>
-                    <path d="M64 47L72 31V72H88V84H64V47Z" fill="#F3F3F3"/>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="brand">
+                <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#EEF1F6"/>
+                    <path d="M53 20H61V33L53 49V20Z" fill="#EEF1F6"/>
+                    <path d="M64 47L72 31V72H88V84H64V47Z" fill="#EEF1F6"/>
                 </svg>
                 VALGALA
             </a>
-            <nav class="nav-links">
-                <a href="#join">Как зайти</a>
-                <a href="#about">Особенности</a>
-                <a href="#rules">Правила</a>
-                <a href="#faq">FAQ</a>
-                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="nav-discord">Discord</a>
+            <nav class="menu">
+                <a href="index.html" class="active">Главная</a>
+                <a href="gallery.html">Галерея</a>
+                <a href="rules.html">Правила</a>
+                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer">Discord</a>
             </nav>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="container" style="display:flex; flex-direction:column; align-items:center;">
-                <div class="logo-wrapper">
-                    <svg width="70" height="70" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#F3F3F3"/>
-                        <path d="M53 20H61V33L53 49V20Z" fill="#F3F3F3"/>
-                        <path d="M64 47L72 31V72H88V84H64V47Z" fill="#F3F3F3"/>
-                    </svg>
-                </div>
-
-                <div class="badges">
-                    <span class="badge">Java Edition • 1.21.11</span>
-                    <span class="badge">Survival / Vanilla+</span>
-                </div>
-
-                <h1>VALGALA</h1>
-                <p class="subtitle">Уютное выживание в Minecraft без лишнего доната, приватов и токсичности. Строй базы, торгуй с игроками и создавай свою фракцию (если хочешь lol). Для всех игроков - пиратов или купивший лицензию</p>
-
-                <div class="ip-container">
-                    <span class="ip-text" id="server-ip">VALGALA.aternos.me:49069</span>
-                    <button class="copy-btn" onclick="copyIP()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                        Скопировать IP
-                    </button>
-                </div>
-
-                <div class="status-row">
-                    <div class="status-pill">
-                        <span class="status-dot" id="status-dot"></span>
-                        <span id="status-text">Проверка статуса сервера...</span>
-                    </div>
-                    <button class="refresh-btn" onclick="checkServerStatus(true)">Обновить</button>
-                </div>
-
-                <div class="hero-actions">
-                    <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                        Зайти в Discord-сервер
-                    </a>
-                    <a href="#join" class="btn-secondary">
-                        Инструкция по входу
-                    </a>
-                </div>
+    <main class="hero">
+        <div class="container" style="display:flex; flex-direction:column; align-items:center;">
+            <div class="sigil">
+                <svg width="66" height="66" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#EEF1F6"/>
+                    <path d="M53 20H61V33L53 49V20Z" fill="#EEF1F6"/>
+                    <path d="M64 47L72 31V72H88V84H64V47Z" fill="#EEF1F6"/>
+                </svg>
             </div>
-        </section>
 
-        <section id="join" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Быстрый старт</span>
-                    <h2 class="section-title">Как попасть на VALGALA</h2>
-                </div>
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="step-num">01</div>
-                        <h3>Запусти версию 1.21.11</h3>
-                        <p>Открой свой лаунчер Minecraft Java Edition и выбери актуальную версию <strong>1.21.11</strong>.</p>
-                    </div>
-                    <div class="card">
-                        <div class="step-num">02</div>
-                        <h3>Добавь адрес сервера</h3>
-                        <p>Нажми «Скопировать IP», зайди в «Сетевая игра» → «Добавить сервер» и вставь <strong>VALGALA.aternos.me:49069</strong>.</p>
-                    </div>
-                    <div class="card">
-                        <div class="step-num">03</div>
-                        <h3>Будь на связи в Discord</h3>
-                        <p>Загляни в наш Discord — там публикуются новости о запусках, изменениях мира и событиях на сервере.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <div class="realm-tag">Java Edition • 1.21.11</div>
+            <h1>VALGALA</h1>
+            <p class="lore">Холодные земли, собственные поселения и история, которую пишут игроки.</p>
 
-        <section id="about" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">О проекте</span>
-                    <h2 class="section-title">Что ждёт тебя внутри</h2>
-                </div>
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>Версия 1.21.11</h3>
-                        <p>Свежий контент обновления, новые возможности для строительства и привычный геймплей.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Честная игра</h3>
-                        <p>Никаких привилегий за деньги и креатива. Репутация и ресурсы зарабатываются только игрой.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Живое комьюнити</h3>
-                        <p>Совместные стройки, кооперация, ламповое общение и помощь новичкам.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Торговля и проекты</h3>
-                        <p>Создавай магазины, объединяйся с другими игроками и развивай свой уголок мира.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Ивенты и активности</h3>
-                        <p>Совместные сборы, мини-события и идеи, которые предлагают сами участники.</p>
-                    </div>
-                    <div class="card">
-                        <h3>Фокус на стабильность</h3>
-                        <p>Следим за состоянием мира и просим игроков не перегружать сервер лаг-машинами.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <div class="divider"></div>
 
-        <section id="rules" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Порядок на сервере</span>
-                    <h2 class="section-title">Правила VALGALA</h2>
-                </div>
-                <ul class="rules-list">
-                    <li>
-                        <span class="rule-num">01</span>
-                        <div><strong>Никакого гриферства и воровства:</strong> запрещено ломать чужие постройки, портить ландшафт и брать вещи из чужих сундуков без спроса.</div>
-                    </li>
-                    <li>
-                        <span class="rule-num">02</span>
-                        <div><strong>Запрет читов и нечестного софта:</strong> X-Ray, Killaura, Fly, автокликеры и чит-моды ведут к блокировке.</div>
-                    </li>
-                    <li>
-                        <span class="rule-num">03</span>
-                        <div><strong>Уважайте друг друга:</strong> без токсичности, оскорблений, спама и провокаций в чате и голосовых каналах.</div>
-                    </li>
-                    <li>
-                        <span class="rule-num">04</span>
-                        <div><strong>Берегите производительность:</strong> не стройте лаг-машины и чрезмерно огромные фермы мобов/сущностей.</div>
-                    </li>
-                    <li>
-                        <span class="rule-num">05</span>
-                        <div><strong>Не используйте баги для дюпа и обхода правил:</strong> о найденных багах лучше сразу сообщить администрации.</div>
-                    </li>
-                    <li>
-                        <span class="rule-num">06</span>
-                        <div><strong>Решения администрации окончательны:</strong> спорные ситуации решаются спокойно в Discord.</div>
-                    </li>
-                </ul>
+            <div class="ip-box">
+                <span class="ip-addr">VALGALA.aternos.me:49069</span>
+                <button class="copy-btn" onclick="copyIP()">Копировать IP</button>
             </div>
-        </section>
 
-        <section id="team" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Команда и связь</span>
-                    <h2 class="section-title">Кто следит за проектом</h2>
+            <div class="status-wrap">
+                <div class="status-box">
+                    <span class="dot" id="dot"></span>
+                    <span id="status-text">Проверка статуса...</span>
                 </div>
-                <div class="grid-3">
-                    <div class="card">
-                        <span class="role-tag">Основатель</span>
-                        <h3>ValgalaVL</h3>
-                        <p>Создатель сервера VALGALA, настройка мира, запуск и развитие проекта.</p>
-                    </div>
-                    <div class="card">
-                        <span class="role-tag">Модерация</span>
-                        <h3>Команда сервера</h3>
-                        <p>Помогают с порядком, следят за соблюдением правил и отвечают на вопросы игроков.</p>
-                    </div>
-                    <div class="card">
-                        <span class="role-tag">Сообщество</span>
-                        <h3>Discord VALGALA</h3>
-                        <p>Главный штаб проекта для общения, анонсов и обратной связи.<br><br>
-                        <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" style="color:#f3f3f3; font-weight:700;">Перейти в Discord →</a></p>
-                    </div>
-                </div>
+                <button class="refresh-btn" onclick="checkStatus(true)">Обновить</button>
             </div>
-        </section>
 
-        <section id="faq" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Частые вопросы</span>
-                    <h2 class="section-title">FAQ</h2>
-                </div>
-                <div class="faq-list">
-                    <details class="faq-item" open>
-                        <summary>Почему на сайте пишет, что сервер выключен?</summary>
-                        <p>Сервер работает на Aternos, поэтому когда игроков нет, он уходит в сон, чтобы экономить ресурсы. Загляни в Discord или напиши организаторам, чтобы узнать о ближайшем запуске.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Какая версия Minecraft нужна для входа?</summary>
-                        <p>Нужен клиент <strong>Java Edition 1.21.11. Только 1.21.11 потому что атернос не даст вам зайти с других версий.</strong>.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Есть ли платный донат и преимущества в выживании?</summary>
-                        <p>Нет, проект задуман для честной игры, где все развиваются в равных условиях.</p>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Где следить за обновлениями и новостями?</summary>
-                        <p>Все объявления и ссылки появляются в нашем Discord-сервере по ссылке в шапке сайта.</p>
-                    </details>
-                </div>
+            <div class="links-row">
+                <a href="gallery.html" class="ghost-btn">Архив скриншотов</a>
+                <a href="rules.html" class="ghost-btn">Правила</a>
+                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="ghost-btn">Discord</a>
             </div>
-        </section>
+        </div>
     </main>
 
     <footer>
-        <div class="container footer-inner">
-            <p>© 2026 VALGALA Project. Не является официальным продуктом Mojang или Microsoft.</p>
-            <div class="footer-links">
-                <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer">Discord</a>
-                <a href="#top">Наверх ↑</a>
-            </div>
-        </div>
+        <div class="container">VALGALA • Minecraft 1.21.11</div>
     </footer>
 
-    <div class="toast" id="toast">IP-адрес скопирован в буфер обмена!</div>
+    <div class="toast" id="toast">IP скопирован</div>
 
     <script>
-        const serverAddress = "VALGALA.aternos.me:49069";
+        const serverIP = "VALGALA.aternos.me:49069";
 
-        function showToast(message) {
+        function showToast(msg) {
             const toast = document.getElementById("toast");
-            toast.textContent = message;
+            toast.textContent = msg;
             toast.classList.add("show");
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 2500);
+            setTimeout(() => toast.classList.remove("show"), 2200);
         }
 
         function copyIP() {
-            navigator.clipboard.writeText(serverAddress).then(() => {
-                showToast("IP-адрес скопирован в буфер обмена!");
-            });
+            navigator.clipboard.writeText(serverIP).then(() => showToast("IP скопирован"));
         }
 
-        function isAternosOfflineLobby(data) {
-            const motdText = (data.motd && Array.isArray(data.motd.clean) ? data.motd.clean.join(" ") : "").toLowerCase();
-            const versionText = String(data.version || "").toLowerCase();
+        function isOfflineLobby(data) {
+            const motd = (data.motd && Array.isArray(data.motd.clean) ? data.motd.clean.join(" ") : "").toLowerCase();
+            const ver = String(data.version || "").toLowerCase();
             return (
-                motdText.includes("this server is offline") ||
-                motdText.includes("server is offline") ||
-                motdText.includes("exaroton") ||
-                versionText.includes("offline")
+                motd.includes("this server is offline") ||
+                motd.includes("server is offline") ||
+                motd.includes("exaroton") ||
+                ver.includes("offline")
             );
         }
 
-        async function checkServerStatus(manual = false) {
-            const dot = document.getElementById("status-dot");
+        async function checkStatus(manual = false) {
+            const dot = document.getElementById("dot");
             const text = document.getElementById("status-text");
-
-            dot.className = "status-dot";
-            text.textContent = "Проверка статуса сервера...";
+            dot.className = "dot";
+            text.textContent = "Проверка статуса...";
 
             try {
-                const cacheBuster = manual ? `?t=${Date.now()}` : "";
-                const response = await fetch(`https://api.mcsrvstat.us/3/${serverAddress}${cacheBuster}`);
-                const data = await response.json();
+                const q = manual ? `?t=${Date.now()}` : "";
+                const res = await fetch(`https://api.mcsrvstat.us/3/${serverIP}${q}`);
+                const data = await res.json();
 
-                if (data.online && !isAternosOfflineLobby(data)) {
-                    dot.className = "status-dot online";
-                    const onlinePlayers = data.players ? data.players.online : 0;
-                    const maxPlayers = data.players ? data.players.max : 20;
-                    text.textContent = `Сервер онлайн • Игроков: ${onlinePlayers} / ${maxPlayers}`;
+                if (data.online && !isOfflineLobby(data)) {
+                    dot.className = "dot online";
+                    const cur = data.players ? data.players.online : 0;
+                    const max = data.players ? data.players.max : 20;
+                    text.textContent = `Онлайн • ${cur} / ${max}`;
                 } else {
-                    dot.className = "status-dot offline";
-                    text.textContent = "Сервер сейчас спит (Aternos выключен, сорян заходите в другое время)";
+                    dot.className = "dot offline";
+                    text.textContent = "Сервер выключен (Aternos)";
                 }
 
-                if (manual) {
-                    showToast("Статус сервера обновлён");
-                }
-            } catch (error) {
-                dot.className = "status-dot offline";
-                text.textContent = "Не удалось получить статус сервера";
+                if (manual) showToast("Статус обновлён");
+            } catch {
+                dot.className = "dot offline";
+                text.textContent = "Ошибка проверки статуса";
             }
         }
 
-        checkServerStatus();
+        checkStatus();
     </script>
 </body>
 </html>

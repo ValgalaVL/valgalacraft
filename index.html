@@ -528,15 +528,10 @@
             );
         }
 
-        function hasSocketOrPingError(data) {
-            const errs = Array.isArray(data.errors) ? data.errors : [];
-            return errs.some((e) => {
-                const msg = String((e && e.message) || "").toLowerCase();
-                return (
-                    msg.includes("unknown problem with returned server data") ||
-                    msg.includes("failed to read from socket")
-                );
-            });
+        async function fetchJson(url) {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return await res.json();
         }
 
         async function checkStatus(manual = false) {
@@ -545,28 +540,42 @@
             dot.className = "dot";
             text.textContent = "Ща ща ща ща...";
 
-            try {
-                const q = manual ? `?t=${Date.now()}` : "";
-                const res = await fetch(`https://api.mcsrvstat.us/3/${serverIP}${q}`);
-                const data = await res.json();
+            const q = manual ? `?t=${Date.now()}` : "";
 
-                if (data.online && !isOfflineLobby(data)) {
+            try {
+                const v3 = await fetchJson(`https://api.mcsrvstat.us/3/${serverIP}${q}`);
+                console.log("VALGALA status v3:", v3);
+
+                if (v3 && v3.online && !isOfflineLobby(v3)) {
                     dot.className = "dot online";
-                    const cur = data.players ? data.players.online : 0;
-                    const max = data.players ? data.players.max : 20;
+                    const cur = v3.players ? v3.players.online : 0;
+                    const max = v3.players ? v3.players.max : 20;
                     text.textContent = `Онлайн • ${cur} / ${max}`;
-                } else if (!data.online && hasSocketOrPingError(data)) {
-                    dot.className = "dot unknown";
-                    text.textContent = "Мониторинг Aternos не прочитал ответ (сервер может быть запущен)";
-                } else {
-                    dot.className = "dot offline";
-                    text.textContent = "Сервер щас выключен, заходите позже. (Сорян пацы, мы не можем держать сервер 24/7)";
+                    if (manual) showToast("Статус сервера обновлён");
+                    return;
                 }
 
-                if (manual) showToast("Статус сервера обновлён");
-            } catch {
-                dot.className = "dot offline";
-                text.textContent = "Шота не проверяется";
+                // Запасная проверка через v2
+                const v2 = await fetchJson(`https://api.mcsrvstat.us/2/${serverIP}${q}`);
+                console.log("VALGALA status v2:", v2);
+
+                if (v2 && v2.online && !isOfflineLobby(v2)) {
+                    dot.className = "dot online";
+                    const cur = v2.players ? v2.players.online : 0;
+                    const max = v2.players ? v2.players.max : 20;
+                    text.textContent = `Онлайн • ${cur} / ${max}`;
+                    if (manual) showToast("Статус сервера обновлён");
+                    return;
+                }
+
+                // Если оба вернули online: false при активном сервере — мониторинг Aternos не отвечает/не пускает сканер
+                dot.className = "dot unknown";
+                text.textContent = "Мониторинг не видит сервер (если запущен в Aternos — заходи по IP)";
+                if (manual) showToast("Проверка завершена");
+            } catch (err) {
+                console.warn("VALGALA status error:", err);
+                dot.className = "dot unknown";
+                text.textContent = "Шота не проверяется — пробуй зайти по IP";
             }
         }
 

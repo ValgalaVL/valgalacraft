@@ -18,6 +18,7 @@
             --silver: #cbd5e1;
             --online: #22c55e;
             --offline: #ef4444;
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -34,8 +35,22 @@
             display: flex;
             flex-direction: column;
             background-image:
-                radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.12) 0%, transparent 62%),
+                radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.13) 0%, transparent 62%),
                 linear-gradient(to bottom, rgba(9, 10, 12, 0.35), rgba(9, 10, 12, 0.96));
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.38s var(--ease-smooth), transform 0.38s var(--ease-smooth);
+        }
+
+        body.page-ready {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.page-leaving {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
         .container {
@@ -49,6 +64,9 @@
             border-bottom: 1px solid var(--line);
             background: rgba(9, 10, 12, 0.85);
             backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
         .nav {
@@ -69,6 +87,11 @@
             font-weight: 800;
             letter-spacing: 3.5px;
             font-size: 1.15rem;
+            transition: transform 0.25s var(--ease-smooth), opacity 0.2s;
+        }
+
+        .brand:hover {
+            transform: translateX(2px);
         }
 
         .menu {
@@ -84,14 +107,31 @@
             font-size: 0.9rem;
             font-weight: 600;
             padding: 6px 0;
-            border-bottom: 1px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .menu a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            background: var(--silver);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s var(--ease-smooth);
         }
 
         .menu a:hover,
         .menu a.active {
             color: var(--text);
-            border-bottom-color: var(--silver);
+        }
+
+        .menu a:hover::after,
+        .menu a.active::after {
+            transform: scaleX(1);
         }
 
         .hero {
@@ -102,6 +142,29 @@
             justify-content: center;
             text-align: center;
             padding: 72px 0 64px;
+        }
+
+        /* Staggered entrance */
+        .anim-item {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: fadeUp 0.7s var(--ease-smooth) forwards;
+        }
+
+        .anim-1 { animation-delay: 0.06s; }
+        .anim-2 { animation-delay: 0.14s; }
+        .anim-3 { animation-delay: 0.22s; }
+        .anim-4 { animation-delay: 0.30s; }
+        .anim-5 { animation-delay: 0.36s; }
+        .anim-6 { animation-delay: 0.44s; }
+        .anim-7 { animation-delay: 0.52s; }
+        .anim-8 { animation-delay: 0.60s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .sigil {
@@ -115,6 +178,23 @@
             justify-content: center;
             margin-bottom: 26px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            animation: sigilFloat 5s ease-in-out infinite;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--ease-smooth);
+        }
+
+        .sigil:hover {
+            border-color: var(--silver);
+            box-shadow: 0 24px 65px rgba(148, 163, 184, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform: scale(1.03);
+        }
+
+        @keyframes sigilFloat {
+            0%, 100% {
+                box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 rgba(203, 213, 225, 0);
+            }
+            50% {
+                box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8), 0 0 28px rgba(148, 163, 184, 0.09);
+            }
         }
 
         .realm-tag {
@@ -148,6 +228,7 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--line-bright), transparent);
             margin-bottom: 30px;
+            transition: width 0.5s var(--ease-smooth);
         }
 
         .ip-box {
@@ -162,6 +243,12 @@
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
             flex-wrap: wrap;
             justify-content: center;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .ip-box:hover {
+            border-color: var(--silver);
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65);
         }
 
         .ip-addr {
@@ -182,15 +269,16 @@
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
-            transition: background 0.2s, transform 0.15s;
+            transition: background 0.2s ease, transform 0.2s var(--ease-smooth);
         }
 
         .copy-btn:hover {
             background: var(--silver);
+            transform: translateY(-1px);
         }
 
         .copy-btn:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
 
         .status-wrap {
@@ -212,6 +300,7 @@
             border: 1px solid var(--line);
             font-size: 0.88rem;
             color: var(--muted);
+            transition: border-color 0.25s ease;
         }
 
         .dot {
@@ -219,16 +308,30 @@
             height: 9px;
             border-radius: 50%;
             background: var(--muted);
+            flex-shrink: 0;
+            transition: background 0.25s ease, box-shadow 0.25s ease;
         }
 
         .dot.online {
             background: var(--online);
             box-shadow: 0 0 10px var(--online);
+            animation: pulseOnline 2s infinite;
         }
 
         .dot.offline {
             background: var(--offline);
             box-shadow: 0 0 10px var(--offline);
+        }
+
+        @keyframes pulseOnline {
+            0%, 100% {
+                box-shadow: 0 0 6px var(--online);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 14px var(--online);
+                transform: scale(1.15);
+            }
         }
 
         .refresh-btn {
@@ -241,12 +344,16 @@
             font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
-            transition: color 0.2s, border-color 0.2s;
+            transition: color 0.2s, border-color 0.2s, transform 0.25s var(--ease-smooth);
         }
 
         .refresh-btn:hover {
             color: var(--text);
             border-color: var(--line-bright);
+        }
+
+        .refresh-btn:active {
+            transform: rotate(-18deg) scale(0.96);
         }
 
         .links-row {
@@ -265,12 +372,17 @@
             border-radius: 10px;
             font-size: 0.9rem;
             font-weight: 600;
-            transition: border-color 0.2s, background 0.2s;
+            transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-smooth);
         }
 
         .ghost-btn:hover {
             border-color: var(--line-bright);
             background: #171a20;
+            transform: translateY(-2px);
+        }
+
+        .ghost-btn:active {
+            transform: translateY(0) scale(0.98);
         }
 
         footer {
@@ -285,19 +397,37 @@
             position: fixed;
             bottom: 26px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
+            transform: translateX(-50%) translateY(90px);
+            opacity: 0;
             background: var(--text);
             color: var(--bg);
             padding: 11px 22px;
             border-radius: 10px;
             font-weight: 700;
             font-size: 0.88rem;
-            transition: transform 0.25s ease;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            transition: transform 0.35s var(--ease-smooth), opacity 0.25s ease;
             z-index: 100;
         }
 
         .toast.show {
             transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            body {
+                opacity: 1;
+                transform: none;
+            }
+            .anim-item {
+                opacity: 1;
+                transform: none;
+            }
         }
 
         @media (max-width: 640px) {
@@ -337,7 +467,7 @@
 
     <main class="hero">
         <div class="container" style="display:flex; flex-direction:column; align-items:center;">
-            <div class="sigil">
+            <div class="sigil anim-item anim-1">
                 <svg width="66" height="66" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 20H24L43 66L62 20H72V34L48 84H38L12 20Z" fill="#EEF1F6"/>
                     <path d="M53 20H61V33L53 49V20Z" fill="#EEF1F6"/>
@@ -345,26 +475,26 @@
                 </svg>
             </div>
 
-            <div class="realm-tag">Java Edition • 1.21.11</div>
-            <h1>VALGALA</h1>
-            <p class="lore">Холодные земли, собственные поселения и история, которую пишут игроки.</p>
+            <div class="realm-tag anim-item anim-2">Java Edition • 1.21.11</div>
+            <h1 class="anim-item anim-3">VALGALA</h1>
+            <p class="lore anim-item anim-4">Обычный сервер друзей на полной ваниле доступен теперь для всех. Создавай фракции, альянсы меежду ними, развивайся и строй!</p>
 
-            <div class="divider"></div>
+            <div class="divider anim-item anim-5"></div>
 
-            <div class="ip-box">
+            <div class="ip-box anim-item anim-6">
                 <span class="ip-addr">VALGALA.aternos.me:49069</span>
                 <button class="copy-btn" onclick="copyIP()">Копировать IP</button>
             </div>
 
-            <div class="status-wrap">
+            <div class="status-wrap anim-item anim-7">
                 <div class="status-box">
                     <span class="dot" id="dot"></span>
-                    <span id="status-text">Проверка статуса...</span>
+                    <span id="status-text">Ща ща ща ща...</span>
                 </div>
                 <button class="refresh-btn" onclick="checkStatus(true)">Обновить</button>
             </div>
 
-            <div class="links-row">
+            <div class="links-row anim-item anim-8">
                 <a href="gallery.html" class="ghost-btn">Архив скриншотов</a>
                 <a href="rules.html" class="ghost-btn">Правила</a>
                 <a href="https://discord.gg/Es8msQ2XTu" target="_blank" rel="noopener noreferrer" class="ghost-btn">Discord</a>
@@ -376,10 +506,30 @@
         <div class="container">VALGALA • Minecraft 1.21.11</div>
     </footer>
 
-    <div class="toast" id="toast">IP скопирован</div>
+    <div class="toast" id="toast">IP скопирован, можешь вставлять.</div>
 
     <script>
         const serverIP = "VALGALA.aternos.me:49069";
+
+        requestAnimationFrame(() => {
+            document.body.classList.add("page-ready");
+        });
+
+        // Плавный переход между внутренними страницами сайта
+        document.querySelectorAll("a[href]").forEach((link) => {
+            const href = link.getAttribute("href");
+            const isExternal = link.getAttribute("target") === "_blank" || /^https?:\/\//i.test(href);
+            if (!href || href.startsWith("#") || isExternal) return;
+
+            link.addEventListener("click", (e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                document.body.classList.add("page-leaving");
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 180);
+            });
+        });
 
         function showToast(msg) {
             const toast = document.getElementById("toast");
@@ -389,7 +539,7 @@
         }
 
         function copyIP() {
-            navigator.clipboard.writeText(serverIP).then(() => showToast("IP скопирован"));
+            navigator.clipboard.writeText(serverIP).then(() => showToast("IP скопирован, можешь вставлять."));
         }
 
         function isOfflineLobby(data) {
@@ -407,7 +557,7 @@
             const dot = document.getElementById("dot");
             const text = document.getElementById("status-text");
             dot.className = "dot";
-            text.textContent = "Проверка статуса...";
+            text.textContent = "Ща ща ща ща...";
 
             try {
                 const q = manual ? `?t=${Date.now()}` : "";
@@ -421,13 +571,13 @@
                     text.textContent = `Онлайн • ${cur} / ${max}`;
                 } else {
                     dot.className = "dot offline";
-                    text.textContent = "Сервер выключен (Aternos)";
+                    text.textContent = "Сервер щас выключен, заходите позже. (Сорян пацы, мы не можем держать сервер 24/7)";
                 }
 
-                if (manual) showToast("Статус обновлён");
+                if (manual) showToast("Статус сервера обновлён");
             } catch {
                 dot.className = "dot offline";
-                text.textContent = "Ошибка проверки статуса";
+                text.textContent = "Шота не проверяется";
             }
         }
 

@@ -16,6 +16,7 @@
             --text: #eef1f6;
             --muted: #8b93a5;
             --silver: #cbd5e1;
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -32,7 +33,21 @@
             display: flex;
             flex-direction: column;
             background-image:
-                radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.1) 0%, transparent 60%);
+                radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.12) 0%, transparent 62%);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.38s var(--ease-smooth), transform 0.38s var(--ease-smooth);
+        }
+
+        body.page-ready {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.page-leaving {
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.18s ease, transform 0.18s ease;
         }
 
         .container {
@@ -44,8 +59,11 @@
 
         header {
             border-bottom: 1px solid var(--line);
-            background: rgba(9, 10, 12, 0.85);
+            background: rgba(9, 10, 12, 0.88);
             backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
         .nav {
@@ -66,6 +84,11 @@
             font-weight: 800;
             letter-spacing: 3.5px;
             font-size: 1.15rem;
+            transition: transform 0.25s var(--ease-smooth);
+        }
+
+        .brand:hover {
+            transform: translateX(2px);
         }
 
         .menu {
@@ -81,14 +104,31 @@
             font-size: 0.9rem;
             font-weight: 600;
             padding: 6px 0;
-            border-bottom: 1px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .menu a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            background: var(--silver);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s var(--ease-smooth);
         }
 
         .menu a:hover,
         .menu a.active {
             color: var(--text);
-            border-bottom-color: var(--silver);
+        }
+
+        .menu a:hover::after,
+        .menu a.active::after {
+            transform: scaleX(1);
         }
 
         main {
@@ -108,6 +148,22 @@
             max-width: 520px;
             width: 100%;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transform: translateY(18px);
+            animation: fadeUp 0.65s var(--ease-smooth) 0.08s forwards;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .wip-box:hover {
+            border-color: var(--silver);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .code {
@@ -142,11 +198,16 @@
             border-radius: 10px;
             font-weight: 700;
             font-size: 0.9rem;
-            transition: background 0.2s;
+            transition: background 0.2s ease, transform 0.2s var(--ease-smooth);
         }
 
         .btn:hover {
             background: var(--silver);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
         }
 
         footer {
@@ -155,6 +216,17 @@
             text-align: center;
             color: var(--muted);
             font-size: 0.84rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            body, .wip-box {
+                opacity: 1;
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -192,5 +264,26 @@
     <footer>
         <div class="container">VALGALA • Minecraft 1.21.11</div>
     </footer>
+
+    <script>
+        requestAnimationFrame(() => {
+            document.body.classList.add("page-ready");
+        });
+
+        document.querySelectorAll("a[href]").forEach((link) => {
+            const href = link.getAttribute("href");
+            const isExternal = link.getAttribute("target") === "_blank" || /^https?:\/\//i.test(href);
+            if (!href || href.startsWith("#") || isExternal) return;
+
+            link.addEventListener("click", (e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                document.body.classList.add("page-leaving");
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 180);
+            });
+        });
+    </script>
 </body>
 </html>

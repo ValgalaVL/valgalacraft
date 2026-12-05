@@ -11,6 +11,7 @@
         :root {
             --bg: #090a0c;
             --surface: #111317;
+            --surface-2: #15181e;
             --line: #232730;
             --line-bright: #3b4252;
             --text: #eef1f6;
@@ -138,7 +139,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 72px 0 64px;
+            padding: 68px 0 64px;
             animation: heroEnter 0.55s var(--ease) both;
             transition: opacity 0.22s ease, transform 0.22s ease;
         }
@@ -278,7 +279,7 @@
             gap: 10px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-bottom: 32px;
+            margin-bottom: 22px;
         }
 
         .status-box {
@@ -348,6 +349,64 @@
 
         .refresh-btn:active {
             transform: rotate(-15deg) scale(0.95);
+        }
+
+        .req-card {
+            max-width: 520px;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--line-bright);
+            border-left: 3px solid var(--silver);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 28px;
+            text-align: left;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
+        }
+
+        .req-card:hover {
+            border-color: var(--silver);
+            background: var(--surface-2);
+            transform: translateY(-2px);
+        }
+
+        .req-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .req-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--text);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .req-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--text);
+        }
+
+        .req-desc {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .req-desc strong {
+            color: var(--silver);
+            font-weight: 600;
         }
 
         .links-row {
@@ -456,12 +515,12 @@
 
             <div class="realm-tag">Java Edition • 1.21.11</div>
             <h1>VALGALA</h1>
-            <p class="lore">Обычный сервер друзей на полной ваниле доступен теперь для всех. Создавай фракции, альянсы меежду ними, развивайся и строй!</p>
+            <p class="lore">Обычный сервер друзей на полной ваниле доступен теперь для всех. Создавай фракции, альянсы между ними, развивайся, торгуйся, выживай и строй!</p>
 
             <div class="divider"></div>
 
             <div class="ip-box">
-                <span class="ip-addr">VALGALA.aternos.me:49069</span>
+                <span class="ip-addr">VALGALAS.aternos.me:11520</span>
                 <button class="copy-btn" onclick="copyIP()">Копировать IP</button>
             </div>
 
@@ -471,6 +530,14 @@
                     <span id="status-text">Ща ща ща ща...</span>
                 </div>
                 <button class="refresh-btn" onclick="checkStatus(true)">Обновить</button>
+            </div>
+
+            <div class="req-card">
+                <div class="req-top">
+                    <span class="req-title">Нужен мод Simple Voice Chat</span>
+                    <span class="req-badge">Обязательно пацы</span>
+                </div>
+                <p class="req-desc">Для игры на сервере установи <strong>Simple Voice Chat</strong> под версию <strong>1.21.11</strong> (Fabric/Forge/NeoForge не важно.).</p>
             </div>
 
             <div class="links-row">
@@ -488,7 +555,7 @@
     <div class="toast" id="toast">IP скопирован, можешь вставлять.</div>
 
     <script>
-        const serverIP = "VALGALA.aternos.me:49069";
+        const serverIP = "VALGALAS.aternos.me:11520";
         const heroMain = document.getElementById("hero-main");
 
         document.querySelectorAll("a[href]").forEach((link) => {
@@ -555,7 +622,6 @@
                     return;
                 }
 
-                // Запасная проверка через v2
                 const v2 = await fetchJson(`https://api.mcsrvstat.us/2/${serverIP}${q}`);
                 console.log("VALGALA status v2:", v2);
 
@@ -568,7 +634,6 @@
                     return;
                 }
 
-                // Если оба вернули online: false при активном сервере — мониторинг Aternos не отвечает/не пускает сканер
                 dot.className = "dot unknown";
                 text.textContent = "Мониторинг не видит сервер (если запущен в Aternos — заходи по IP)";
                 if (manual) showToast("Проверка завершена");
